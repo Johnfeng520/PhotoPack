@@ -4,13 +4,13 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="photopack"
-version="0.1.1"
+version="0.2.0"
 displayName="PhotoPack"
 logoFile="photopack.png"
 logoBlur=true
 description='''
-Select a local PNG or JPEG and place it in front of the lens.
-Client only; no custom networking. Designed for Exposure: Polaroid.
+Place a local PNG or JPEG in front of the lens, with framing for Exposure's camera or Polaroid.
+Client only; no custom networking.
 '''
 
 [[mixins]]

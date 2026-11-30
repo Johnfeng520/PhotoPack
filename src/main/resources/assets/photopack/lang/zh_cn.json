@@ -16,7 +16,11 @@
   "screen.photopack.open_folder": "打开目录",
   "screen.photopack.refresh": "刷新",
   "screen.photopack.show": "摆到镜头前",
-  "message.photopack.shown": "已摆出 %s；打开拍立得取景并按快门。按 %s 收起。",
+  "screen.photopack.mode": "拍照模式",
+  "screen.photopack.mode.camera": "相机",
+  "screen.photopack.mode.polaroid": "拍立得",
+  "screen.photopack.mode_hint": "点击切换到与你要用的相机一致的模式。",
+  "message.photopack.shown": "已按%s的取景尺寸摆出「%s」。按 %s 收起。",
   "message.photopack.hidden": "镜前图片已收起",
   "message.photopack.render_error": "镜前图片渲染失败，已收起。详情见客户端日志。"
 }

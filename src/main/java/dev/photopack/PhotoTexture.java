@@ -51,10 +51,10 @@ final class PhotoTexture implements AutoCloseable {
     int width() { return width; }
     int height() { return height; }
 
-    void blitInto(RenderTarget target) {
+    void blitInto(RenderTarget target, PhotoMode mode) {
         RenderSystem.assertOnRenderThread();
         if (closed || target.frameBufferId <= 0) return;
-        PhotoPlacement box = PhotoPlacement.forTarget(target.width, target.height, width, height);
+        PhotoPlacement box = PhotoPlacement.forTarget(target.width, target.height, width, height, mode);
         if (box.width() < 1 || box.height() < 1) return;
 
         // No OpenGL shader, depth, blend, texture-unit or projection state is changed.

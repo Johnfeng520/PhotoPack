@@ -4,6 +4,7 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -29,6 +30,7 @@ final class PhotoPickerScreen extends Screen {
             });
 
     private final Path folder;
+    private PhotoMode mode;
     private List<Path> files = List.of();
     private boolean scanned;
     private boolean folderError;
@@ -40,11 +42,12 @@ final class PhotoPickerScreen extends Screen {
     private int sourceWidth, sourceHeight;
     private Component note = text("no_selection");
     private Button show;
-    private int left, top, right, bottom, listWidth, listTop, pageY;
+    private int left, top, right, bottom, listWidth, listTop, pageY, modeLeft;
 
     PhotoPickerScreen(Path folder) {
         super(text("title"));
         this.folder = folder;
+        this.mode = PhotoPackClient.preferredMode();
     }
 
     @Override
@@ -56,6 +59,7 @@ final class PhotoPickerScreen extends Screen {
         right = left + panelWidth;
         top = (height - panelHeight) / 2;
         bottom = top + panelHeight;
+        modeLeft = right - 10 - Math.min(146, (panelWidth - 26) / 2);
         listWidth = Math.min(224, (panelWidth - 30) / 2);
         listTop = top + 44;
         pageY = bottom - 55;
@@ -83,6 +87,14 @@ final class PhotoPickerScreen extends Screen {
         clearWidgets();
         setFocused(null);
         page = Math.min(page, pageCount() - 1);
+        addRenderableWidget(CycleButton.builder((PhotoMode value) -> Component.translatable(value.translationKey()))
+                .withValues(PhotoMode.values())
+                .withInitialValue(mode)
+                .withTooltip(value -> Tooltip.create(text("mode_hint")))
+                .create(modeLeft, top + 4, right - 10 - modeLeft, 18, text("mode"), (button, value) -> {
+                    mode = value;
+                    PhotoPackClient.rememberMode(value);
+                }));
         int start = page * rows;
         for (int index = start; index < Math.min(start + rows, files.size()); index++) {
             Path file = files.get(index);
@@ -189,7 +201,7 @@ final class PhotoPickerScreen extends Screen {
         if (preview == null || selected == null) return;
         PhotoTexture selectedTexture = preview;
         preview = null; // Transfer ownership before the screen's removed() hook runs.
-        PhotoPackClient.show(selectedTexture, selected.getFileName().toString());
+        PhotoPackClient.show(selectedTexture, selected.getFileName().toString(), mode);
     }
 
     private void invalidatePreview() {
@@ -219,7 +231,7 @@ final class PhotoPickerScreen extends Screen {
         graphics.fill(left, top, right, bottom, 0xff22262f);
         graphics.renderOutline(left, top, right - left, bottom - top, BORDER);
         graphics.fill(left + 1, top + 1, right - 1, top + 37, 0xff302e45);
-        graphics.drawString(font, title, left + 10, top + 9, 0xffffff);
+        graphics.drawString(font, shortened(title.getString(), modeLeft - left - 15), left + 10, top + 9, 0xffffff);
         graphics.drawString(font, shortened(text("subtitle").getString(), right - left - 20),
                 left + 10, top + 23, MUTED, false);
         graphics.drawCenteredString(font, Component.translatable("screen.photopack.page", page + 1, pageCount()),

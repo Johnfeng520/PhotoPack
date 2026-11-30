@@ -16,7 +16,11 @@
   "screen.photopack.open_folder": "Open folder",
   "screen.photopack.refresh": "Refresh",
   "screen.photopack.show": "Place in front of lens",
-  "message.photopack.shown": "%s is in front of the lens. Open the instant camera and shoot. Press %s to hide.",
+  "screen.photopack.mode": "Photo mode",
+  "screen.photopack.mode.camera": "Camera",
+  "screen.photopack.mode.polaroid": "Polaroid",
+  "screen.photopack.mode_hint": "Click to switch to the framing for your camera.",
+  "message.photopack.shown": "%s framing: %s is in front of the lens. Press %s to hide.",
   "message.photopack.hidden": "Lens image hidden",
   "message.photopack.render_error": "Could not draw the lens image. Hidden; see the client log."
 }

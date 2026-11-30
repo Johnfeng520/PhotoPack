@@ -9,18 +9,34 @@ import java.util.List;
 
 public final class PhotoPackTests {
     public static void main(String[] args) throws IOException {
-        // The crop is min(frame)*0.75 centered; the image covers it and overflows on its long axis.
-        check(PhotoPlacement.forTarget(1920, 1080, 1600, 900).equals(new PhotoPlacement(240, 135, 1440, 810)),
-                "wide image keeps full height");
-        check(PhotoPlacement.forTarget(1920, 1080, 900, 1600).equals(new PhotoPlacement(555, -180, 810, 1440)),
-                "tall image keeps full width");
-        check(PhotoPlacement.forTarget(1920, 1080, 1000, 1000).equals(new PhotoPlacement(555, 135, 810, 810)),
-                "square image fills the frame");
-        check(PhotoPlacement.forTarget(1281, 721, 1000, 1000).equals(new PhotoPlacement(370, 90, 540, 540)),
-                "odd dimensions use the same rounding");
-        check(PhotoPlacement.forTarget(1080, 1080, 1600, 900).equals(new PhotoPlacement(-180, 135, 1440, 810)),
-                "square frame still center-crops wide images");
-        check(PhotoPlacement.forTarget(0, 1, 1, 1).width() == 0, "empty target");
+        PhotoMode polaroid = PhotoMode.POLAROID;
+        PhotoMode camera = PhotoMode.CAMERA;
+        check(PhotoPlacement.forTarget(1920, 1080, 1600, 900, polaroid).equals(new PhotoPlacement(240, 135, 1440, 810)),
+                "Polaroid: wide image keeps full height");
+        check(PhotoPlacement.forTarget(1920, 1080, 900, 1600, polaroid).equals(new PhotoPlacement(555, -180, 810, 1440)),
+                "Polaroid: tall image keeps full width");
+        check(PhotoPlacement.forTarget(1920, 1080, 1000, 1000, polaroid).equals(new PhotoPlacement(555, 135, 810, 810)),
+                "Polaroid: square image fills the frame");
+        check(PhotoPlacement.forTarget(1281, 721, 1000, 1000, polaroid).equals(new PhotoPlacement(370, 90, 540, 540)),
+                "Polaroid: odd dimensions use the same rounding");
+        check(PhotoPlacement.forTarget(1080, 1080, 1600, 900, polaroid).equals(new PhotoPlacement(-180, 135, 1440, 810)),
+                "Polaroid: square frame still center-crops wide images");
+        check(PhotoPlacement.forTarget(1920, 1080, 1600, 900, camera).equals(new PhotoPlacement(120, 67, 1680, 945)),
+                "Camera: wide image keeps full height");
+        check(PhotoPlacement.forTarget(1920, 1080, 900, 1600, camera).equals(new PhotoPlacement(487, -300, 945, 1680)),
+                "Camera: tall image keeps full width");
+        check(PhotoPlacement.forTarget(1281, 721, 1000, 1000, camera).equals(new PhotoPlacement(325, 45, 630, 630)),
+                "Camera: round the crop side down");
+        check(PhotoPlacement.forTarget(1921, 1080, 1000, 1000, camera).equals(new PhotoPlacement(487, 67, 945, 945)),
+                "Camera: center each crop separately rather than shifting the final crop 1px right");
+        // The reported screenshots have a 2560x1494 drawable area, excluding the title bar.
+        check(PhotoPlacement.forTarget(2560, 1494, 1000, 1000, polaroid).equals(new PhotoPlacement(720, 187, 1120, 1120)),
+                "Polaroid: preserve the working framing in the reported window size");
+        check(PhotoPlacement.forTarget(2560, 1494, 1000, 1000, camera).equals(new PhotoPlacement(626, 93, 1307, 1307)),
+                "Camera: cover the larger crop in the reported window size");
+        for (PhotoMode mode : PhotoMode.values()) {
+            check(PhotoPlacement.forTarget(0, 1, 1, 1, mode).width() == 0, "empty target: " + mode);
+        }
 
         Path fixtures = Path.of(args[0]);
         Path folder = fixtures.resolve(PhotoFiles.DIRECTORY);

@@ -1,11 +1,11 @@
 package dev.photopack;
 
-/** Aligns an image with the photo Exposure: Polaroid actually keeps. */
+/** Aligns an image with the square the selected camera actually keeps. */
 record PhotoPlacement(int left, int top, int width, int height) {
-    /** The centered square that survives the camera's square crop, then Polaroid's 0.75 frame crop. */
-    static PhotoPlacement forTarget(int frameWidth, int frameHeight, int imageWidth, int imageHeight) {
+    static PhotoPlacement forTarget(int frameWidth, int frameHeight, int imageWidth, int imageHeight, PhotoMode mode) {
         int square = Math.min(frameWidth, frameHeight);
-        int crop = (int) (square * 0.75);
+        int crop = (int) (square * mode.cropFactor());
+        // Exposure centers the initial square and the factor crop separately. Keep their integer rounding.
         int cropLeft = (frameWidth - square) / 2 + (square - crop) / 2;
         int cropTop = (frameHeight - square) / 2 + (square - crop) / 2;
         if (crop < 1 || imageWidth < 1 || imageHeight < 1) return new PhotoPlacement(cropLeft, cropTop, 0, 0);
