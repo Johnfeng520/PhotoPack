@@ -24,7 +24,23 @@ public final class PhotoPackTests {
 
         Path fixtures = Path.of(args[0]);
         Path folder = fixtures.resolve(PhotoFiles.DIRECTORY);
-        check(PhotoFiles.list(folder).isEmpty(), "missing folder auto-created");
+        check(Files.notExists(folder), "start with a missing folder");
+        PhotoFiles.ensureDirectory(folder);
+        check(Files.isDirectory(folder), "startup creates the missing folder without opening the picker");
+        check(PhotoFiles.list(folder).isEmpty(), "new folder starts empty");
+
+        Path fallback = fixtures.resolve("fallback").resolve(PhotoFiles.DIRECTORY);
+        check(PhotoFiles.list(fallback).isEmpty() && Files.isDirectory(fallback), "picker recreates a missing folder");
+        Path blocked = fixtures.resolve("blocked").resolve(PhotoFiles.DIRECTORY);
+        Files.createDirectories(blocked.getParent());
+        Files.writeString(blocked, "do not overwrite me");
+        try {
+            PhotoFiles.ensureDirectory(blocked);
+            throw new AssertionError("A file cannot replace the photo directory");
+        } catch (IOException expected) {
+            check(Files.readString(blocked).equals("do not overwrite me"), "leave a conflicting file untouched");
+        }
+
         Path png = folder.resolve("A_方图.PNG");
         var square = new BufferedImage(2, 2, BufferedImage.TYPE_INT_ARGB);
         square.setRGB(0, 0, 0xffe31247);

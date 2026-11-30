@@ -8,6 +8,8 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -17,6 +19,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 
+import java.io.IOException;
 import java.nio.file.Path;
 
 @Mod(value = PhotoPackClient.ID, dist = Dist.CLIENT)
@@ -28,9 +31,23 @@ public final class PhotoPackClient {
     private static PhotoTexture lens;
 
     public PhotoPackClient(IEventBus modBus) {
+        modBus.addListener(PhotoPackClient::onClientSetup);
         modBus.addListener(PhotoPackClient::registerKeys);
         NeoForge.EVENT_BUS.addListener(PhotoPackClient::tick);
         NeoForge.EVENT_BUS.addListener(PhotoPackClient::onLogout);
+    }
+
+    private static Path photoDirectory() {
+        return FMLPaths.GAMEDIR.get().resolve(PhotoFiles.DIRECTORY);
+    }
+
+    private static void onClientSetup(FMLClientSetupEvent event) {
+        Path folder = photoDirectory();
+        try {
+            PhotoFiles.ensureDirectory(folder);
+        } catch (IOException | SecurityException failure) {
+            LOGGER.warn("Could not create the PhotoPack directory at {}", folder, failure);
+        }
     }
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
@@ -43,8 +60,7 @@ public final class PhotoPackClient {
         while (PICKER.consumeClick()) {
             if (client.level == null || client.player == null || client.screen != null) continue;
             if (lens == null) {
-                Path folder = client.gameDirectory.toPath().resolve(PhotoFiles.DIRECTORY);
-                client.setScreen(new PhotoPickerScreen(folder));
+                client.setScreen(new PhotoPickerScreen(photoDirectory()));
             } else {
                 clearLens();
                 client.player.displayClientMessage(Component.translatable("message.photopack.hidden"), true);

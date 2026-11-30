@@ -22,11 +22,15 @@ final class PhotoFiles {
 
     private PhotoFiles() {}
 
-    static List<Path> list(Path folder) throws IOException {
+    static void ensureDirectory(Path folder) throws IOException {
         Files.createDirectories(folder);
         if (!Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)) {
-            throw new IOException("Photopack is not a real directory");
+            throw new IOException("PhotoPack path is not a real directory: " + folder);
         }
+    }
+
+    static List<Path> list(Path folder) throws IOException {
+        ensureDirectory(folder);
         try (var files = Files.list(folder)) {
             return files.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
                     .filter(PhotoFiles::hasSupportedExtension)

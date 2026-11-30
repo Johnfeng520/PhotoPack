@@ -4,10 +4,12 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="photopack"
-version="0.1.0-SNAPSHOT"
+version="0.1.1"
 displayName="PhotoPack"
+logoFile="photopack.png"
+logoBlur=true
 description='''
-Select a local square image and place it in front of the lens.
+Select a local PNG or JPEG and place it in front of the lens.
 Client only; no custom networking. Designed for Exposure: Polaroid.
 '''
 
