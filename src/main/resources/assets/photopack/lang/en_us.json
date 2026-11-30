@@ -1,0 +1,22 @@
+{
+  "key.photopack.picker": "Pick / hide a lens image",
+  "key.categories.photopack": "PhotoPack",
+  "screen.photopack.title": "PhotoPack",
+  "screen.photopack.subtitle": "photopack folder | PNG / JPEG, long side up to 4096 px",
+  "screen.photopack.empty": "No PNG or JPEG files. Add a file and click Refresh.",
+  "screen.photopack.folder_error": "Cannot open the photopack folder.",
+  "screen.photopack.no_selection": "Select a file to preview",
+  "screen.photopack.loading": "Loading image…",
+  "screen.photopack.busy": "Decoder busy. Try again shortly.",
+  "screen.photopack.crop_hint": "The photo is center-cropped to a square",
+  "screen.photopack.too_large": "This image exceeds the size limit",
+  "screen.photopack.invalid": "Can't read this image",
+  "screen.photopack.dimensions": "%s × %s",
+  "screen.photopack.page": "%s / %s",
+  "screen.photopack.open_folder": "Open folder",
+  "screen.photopack.refresh": "Refresh",
+  "screen.photopack.show": "Place in front of lens",
+  "message.photopack.shown": "%s is in front of the lens. Open the instant camera and shoot. Press %s to hide.",
+  "message.photopack.hidden": "Lens image hidden",
+  "message.photopack.render_error": "Could not draw the lens image. Hidden; see the client log."
+}

@@ -1,0 +1,22 @@
+{
+  "key.photopack.picker": "选图 / 收起镜前图片",
+  "key.categories.photopack": "PhotoPack 镜前相纸",
+  "screen.photopack.title": "PhotoPack · 镜前相纸",
+  "screen.photopack.subtitle": "photopack 目录　|　PNG / JPEG，长边不超过 4096",
+  "screen.photopack.empty": "目录里没有 PNG 或 JPEG，放入图片后点刷新。",
+  "screen.photopack.folder_error": "打不开 photopack 目录。",
+  "screen.photopack.no_selection": "点左侧文件预览",
+  "screen.photopack.loading": "正在读取图片…",
+  "screen.photopack.busy": "正在读取其他图片，请稍后再试",
+  "screen.photopack.crop_hint": "照片会居中裁切成正方形",
+  "screen.photopack.too_large": "这张图超过大小限制",
+  "screen.photopack.invalid": "无法读取这张图片",
+  "screen.photopack.dimensions": "%s × %s",
+  "screen.photopack.page": "%s / %s",
+  "screen.photopack.open_folder": "打开目录",
+  "screen.photopack.refresh": "刷新",
+  "screen.photopack.show": "摆到镜头前",
+  "message.photopack.shown": "已摆出 %s；打开拍立得取景并按快门。按 %s 收起。",
+  "message.photopack.hidden": "镜前图片已收起",
+  "message.photopack.render_error": "镜前图片渲染失败，已收起。详情见客户端日志。"
+}

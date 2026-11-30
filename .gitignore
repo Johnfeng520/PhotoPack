@@ -1,0 +1,9 @@
+/build/
+/release/
+/run/
+/.idea/
+/__pycache__/
+*.class
+*.jar
+*.log
+*.pyc

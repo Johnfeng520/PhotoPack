@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="photopack"
+version="0.1.0-SNAPSHOT"
+displayName="PhotoPack"
+description='''
+Select a local square image and place it in front of the lens.
+Client only; no custom networking. Designed for Exposure: Polaroid.
+'''
+
+[[mixins]]
+config="photopack.mixins.json"
+
+[[dependencies.photopack]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.251,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.photopack]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
